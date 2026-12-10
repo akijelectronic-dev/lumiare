@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lumière ক্যামেরা</title>
+<title>Lumière Camera</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f6f3f0;--dim:#ffffffa6;--glass:rgba(24,24,30,.36);--line:rgba(255,255,255,.16);--rec:#ff3b4e;
 --pearl:conic-gradient(from 200deg,#ffd9ec,#cbbcff,#a4e6ff,#caffe2,#fff3bd,#ffd9ec);
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{height:100%;margin:0;background:#000;color:var(--ink);font-family:'Anek Bangla',system-ui,sans-serif;overflow:hidden;touch-action:none}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font-family:'Manrope',system-ui,sans-serif;overflow:hidden;touch-action:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #v{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid var(--line)}
-.top{position:fixed;top:calc(var(--sat) + 12px);left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
-.pill{height:36px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.top{position:fixed;top:calc(var(--sat) + 12px);left:0;right:0;display:flex;flex-wrap:wrap;padding:0 8px;justify-content:center;gap:6px;z-index:3}
+.pill{height:34px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
 .pill.on{background:var(--ink);color:#111;border-color:transparent}
 .rec-badge{position:fixed;top:calc(var(--sat) + 12px);left:50%;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:99px;background:rgba(255,59,78,.9);font-weight:600;font-variant-numeric:tabular-nums}
 .rec-badge i{width:9px;height:9px;border-radius:50%;background:#fff;animation:bl 1s infinite}
@@ -31,7 +31,10 @@ background:linear-gradient(#fff4,#fff4) 0 33.33%/100% 1px no-repeat,linear-gradi
 .ev{position:fixed;right:14px;top:50%;transform:translateY(-50%);width:34px;height:170px;border-radius:99px;display:flex;align-items:center;justify-content:center;z-index:3}
 .ev input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:4px;height:130px;background:var(--dim);border-radius:4px;outline:none}
 .ev input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:0 2px 10px #0008}
-.zoomtag{position:fixed;left:50%;bottom:calc(var(--sab) + 250px);transform:translateX(-50%);height:30px;padding:0 12px;border-radius:99px;font-size:13px;display:flex;align-items:center;z-index:3;transition:opacity .3s}
+.zbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 208px);display:flex;gap:4px;padding:4px;border-radius:99px;z-index:3}
+.zbar button{min-width:38px;height:30px;padding:0 6px;border-radius:99px;font-size:13px;font-weight:500;color:var(--dim);transition:background .25s,color .25s,min-width .25s}
+.zbar button.on{background:var(--ink);color:#111;min-width:52px}
+.zoomtag{position:fixed;left:50%;bottom:calc(var(--sab) + 262px);transform:translateX(-50%);height:30px;padding:0 12px;border-radius:99px;font-size:13px;display:flex;align-items:center;z-index:3;transition:opacity .3s}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:14px 0 calc(var(--sab) + 18px);z-index:3;background:linear-gradient(transparent,#000a 55%)}
 .looks{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none}
 .looks::-webkit-scrollbar{display:none}
@@ -99,7 +102,7 @@ body.rec .shutter{animation:pu 1.6s infinite}
     <path class="dr" pathLength="1" d="M60 8L84 52" transform="rotate(240 60 60)" style="--i:5"/>
     <path class="dr" pathLength="1" d="M60 8L84 52" transform="rotate(300 60 60)" style="--i:6"/>
   </svg>
-  <b>LUMIÈRE</b><small>প্রিমিয়াম ক্যামেরা</small><div class="ld"><i></i></div>
+  <b>LUMIÈRE</b><small>Premium Camera</small><div class="ld"><i></i></div>
 </div>
 <canvas id="cv"></canvas>
 <video id="v" autoplay playsinline muted></video>
@@ -107,47 +110,57 @@ body.rec .shutter{animation:pu 1.6s infinite}
 <div class="ring" id="ring"></div>
 <div class="flash" id="flash"></div>
 <div class="count" id="count"></div>
-<div class="msg" id="msg">ক্যামেরা চালু হচ্ছে…</div>
+<div class="msg" id="msg">Starting camera…</div>
 <div class="toast glass" id="toast"></div>
 
 <div class="top">
-  <button class="pill glass" id="bGrid">গ্রিড</button>
-  <button class="pill glass" id="bTimer">টাইমার বন্ধ</button>
-  <button class="pill glass on" id="bVig">ভিনিয়েট</button>
-  <button class="pill glass" id="bHq">FHD</button>
+  <button class="pill glass" id="bGrid">Grid</button>
+  <button class="pill glass" id="bTimer">Timer off</button>
+  <button class="pill glass" id="bVig">Vignette</button>
+  <button class="pill glass on" id="bHq">4K 30</button>
+  <button class="pill glass" id="bEnh">Enhance</button>
 </div>
 <div class="rec-badge"><i></i><span id="clock">00:00</span></div>
-<div class="ev glass"><input id="ev" type="range" min="-0.4" max="0.4" step="0.02" value="0" aria-label="এক্সপোজার"></div>
+<div class="ev glass"><input id="ev" type="range" min="-0.4" max="0.4" step="0.02" value="0" aria-label="Exposure"></div>
+<div class="zbar glass" id="zbar"></div>
 <div class="zoomtag glass" id="zt" style="opacity:0">1.0×</div>
 
 <div class="dock">
   <div class="looks" id="looks"></div>
-  <div class="modes"><button id="mPhoto" class="on">ছবি</button><button id="mVideo">ভিডিও</button></div>
+  <div class="modes"><button id="mPhoto" class="on">Photo</button><button id="mVideo">Video</button></div>
   <div class="row">
-    <button class="side glass" id="bGal" aria-label="গ্যালারি">খালি</button>
-    <button class="shutter" id="bShot" aria-label="শাটার"><i></i></button>
-    <button class="side glass" id="bFlip" aria-label="ক্যামেরা ঘোরান">ঘোরান</button>
+    <button class="side glass" id="bGal" aria-label="Gallery">Empty</button>
+    <button class="shutter" id="bShot" aria-label="Shutter"><i></i></button>
+    <button class="side glass" id="bFlip" aria-label="Flip camera">Flip</button>
   </div>
 </div>
 
 <section class="gal" id="gal">
-  <header><strong id="gTitle">গ্যালারি</strong><button class="pill glass" id="bBack">ক্যামেরা</button></header>
+  <header><strong id="gTitle">Gallery</strong><button class="pill glass" id="bBack">Camera</button></header>
   <div class="list" id="list"></div>
 </section>
 
 <script>
 const $=id=>document.getElementById(id);
 const v=$('v'),cv=$('cv'),cx=cv.getContext('2d',{alpha:false});
-const LOOKS=[['প্রাকৃতিক',''],['সিনেমা','contrast(1.15) saturate(1.2) hue-rotate(-6deg) brightness(.95) sepia(.12)'],
-['মনো','grayscale(1) contrast(1.1)'],['নোয়ার','grayscale(1) contrast(1.6) brightness(.85)'],
-['গোল্ডেন','sepia(.45) saturate(1.4) brightness(1.05) hue-rotate(-12deg)'],['আইস','saturate(.9) hue-rotate(18deg) brightness(1.06) contrast(1.05)'],
-['ফেড','contrast(.82) brightness(1.12) saturate(.75)'],['ভিভিড','saturate(1.6) contrast(1.12)']];
+const LOOKS=[
+['Original',''],
+['Lumière','contrast(1.08) saturate(1.12) brightness(1.02)',[['rgba(255,220,200,.10)','soft-light']]],
+['Golden Hour','sepia(.18) saturate(1.3) contrast(1.06) brightness(1.04)',[['rgba(255,160,80,.20)','soft-light']]],
+['Teal & Orange','contrast(1.14) saturate(1.18)',[['rgba(0,120,150,.28)','soft-light'],['rgba(255,140,60,.14)','overlay']]],
+['Bronze','sepia(.3) contrast(1.12) saturate(1.1)',[['rgba(190,110,50,.16)','overlay']]],
+['Velvet','saturate(1.18) contrast(1.1) hue-rotate(-8deg)',[['rgba(180,80,170,.18)','soft-light']]],
+['Arctic','saturate(.92) contrast(1.05) brightness(1.06)',[['rgba(110,185,255,.22)','soft-light']]],
+['Matte','contrast(.92) saturate(.85) brightness(1.04)',[['rgba(38,34,46,.85)','lighten']]],
+['Silver','grayscale(1) contrast(1.15) brightness(1.05)',[['rgba(200,212,235,.14)','soft-light']]],
+['Noir','grayscale(1) contrast(1.6) brightness(.88)']];
 const TIMERS=[0,3,10];
-const S={hq:false,facing:'environment',fi:0,zoom:1,ev:0,mode:'photo',vig:true,ti:0,rec:false,busy:false};
+const S={qi:3,enh:false,hzCaps:null,hz:1,actual:{width:0,height:0,frameRate:0},facing:'environment',fi:0,zoom:1,ev:0,mode:'photo',vig:false,ti:0,rec:false,busy:false};
 let stream=null,audio=null,rec=null,chunks=[],shots=[],tick=null,t0=0;
 const PORTRAIT=()=>innerHeight>=innerWidth;
 let CW=720,CH=1280;
-function sizeCanvas(){const p=PORTRAIT(),L=S.hq?1920:1280,w=S.hq?1080:720;CW=p?w:L;CH=p?L:w;cv.width=CW;cv.height=CH}
+const QUAL=[['720p 30',720,30,8e6],['1080p 30',1080,30,14e6],['1080p 60',1080,60,22e6],['4K 30',2160,30,38e6],['4K 60',2160,60,56e6]];
+function sizeCanvas(big){const p=PORTRAIT(),w=big?QUAL[S.qi][1]:720,L=Math.round(w*16/9);CW=p?w:L;CH=p?L:w;cv.width=CW;cv.height=CH}
 sizeCanvas();addEventListener('resize',()=>{if(!S.rec)sizeCanvas()});
 
 LOOKS.forEach((l,i)=>{const b=document.createElement('button');b.className='look glass'+(i?'':' on');b.textContent=l[0];
@@ -160,9 +173,11 @@ function paint(c,w,h){
  cw/=S.zoom;ch/=S.zoom;
  c.save();
  if(S.facing==='user'){c.translate(w,0);c.scale(-1,1)}
- c.filter=(LOOKS[S.fi][1]+' brightness('+(1+S.ev).toFixed(2)+')').trim();
+ c.filter=(LOOKS[S.fi][1]+(S.enh?' contrast(1.07) saturate(1.12)':'')+' brightness('+(1+S.ev).toFixed(2)+')').trim();
  c.drawImage(v,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,w,h);
  c.restore();c.filter='none';
+ for(const t of (LOOKS[S.fi][2]||[])){c.globalCompositeOperation=t[1];c.fillStyle=t[0];c.fillRect(0,0,w,h)}
+ c.globalCompositeOperation='source-over';
  if(S.vig){const g=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.72);
   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=g;c.fillRect(0,0,w,h)}
 }
@@ -171,13 +186,17 @@ function paint(c,w,h){
 async function start(){
  if(stream)stream.getTracks().forEach(t=>t.stop());
  try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});
+  const q=QUAL[S.qi];
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:Math.round(q[1]*16/9)},height:{ideal:q[1]},frameRate:{ideal:q[2]}},audio:false});
   v.srcObject=stream;await v.play().catch(()=>{});$('msg').style.display='none';
- }catch(e){$('msg').style.display='flex';$('msg').textContent='ক্যামেরার অনুমতি পাওয়া যায়নি। ফোনের সেটিংস থেকে ক্যামেরা ও মাইক্রোফোনের অনুমতি দিন, তারপর অ্যাপ আবার খুলুন।'}
+  const tr=stream.getVideoTracks()[0],st=tr.getSettings();S.actual=st;S.zoom=1;S.hz=1;
+  S.hzCaps=(tr.getCapabilities&&tr.getCapabilities().zoom)||null;zApplied=1;buildZoomUI();
+  toast('Camera '+Math.max(st.width,st.height)+'×'+Math.min(st.width,st.height)+' @ '+Math.round(st.frameRate||0)+'fps');
+ }catch(e){$('msg').style.display='flex';$('msg').textContent='Camera permission was denied. Allow camera and microphone in your phone settings, then reopen the app.'}
 }
 async function ensureAudio(){
  if(audio)return audio;
- try{audio=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('মাইক্রোফোন ছাড়া রেকর্ড হবে')}
+ try{audio=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('Recording without microphone')}
  return audio;
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -186,40 +205,60 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 $('bFlip').onclick=()=>{if(S.rec)return;S.facing=S.facing==='user'?'environment':'user';start()};
 $('bGrid').onclick=e=>{e.currentTarget.classList.toggle('on');$('grid').classList.toggle('on')};
 $('bVig').onclick=e=>{S.vig=!S.vig;e.currentTarget.classList.toggle('on',S.vig)};
-$('bTimer').onclick=e=>{S.ti=(S.ti+1)%3;const n=TIMERS[S.ti];e.currentTarget.textContent=n?'টাইমার '+n+'s':'টাইমার বন্ধ';e.currentTarget.classList.toggle('on',!!n)};
+$('bTimer').onclick=e=>{S.ti=(S.ti+1)%3;const n=TIMERS[S.ti];e.currentTarget.textContent=n?'Timer '+n+'s':'Timer off';e.currentTarget.classList.toggle('on',!!n)};
 $('ev').oninput=e=>S.ev=+e.target.value;
-$('bHq').onclick=e=>{if(S.rec)return;S.hq=!S.hq;e.currentTarget.classList.toggle('on',S.hq);sizeCanvas();toast(S.hq?'ভিডিও ১০৮০পি':'ভিডিও ৭২০পি')};
+$('bHq').onclick=e=>{if(S.rec)return;S.qi=(S.qi+1)%QUAL.length;e.currentTarget.textContent=QUAL[S.qi][0];e.currentTarget.classList.toggle('on',S.qi>=3);start()};
+$('bEnh').onclick=e=>{S.enh=!S.enh;e.currentTarget.classList.toggle('on',S.enh)};
 function setMode(m){if(S.rec)return;S.mode=m;document.body.classList.toggle('video',m==='video');
  $('mPhoto').classList.toggle('on',m==='photo');$('mVideo').classList.toggle('on',m==='video');if(m==='video')ensureAudio()}
 $('mPhoto').onclick=()=>setMode('photo');$('mVideo').onclick=()=>setMode('video');
 
+const curZoom=()=>S.hzCaps?S.hz:S.zoom;
+let zBusy=false,zApplied=1,zr=0;
+function flushZoom(){if(zBusy||zApplied===S.hz)return;zBusy=true;const z=S.hz;
+ stream.getVideoTracks()[0].applyConstraints({advanced:[{zoom:z}]}).catch(()=>{}).finally(()=>{zBusy=false;zApplied=z;flushZoom()})}
+function setZoom(z){const c=S.hzCaps;
+ if(c){z=Math.min(c.max,Math.max(c.min,z));S.hz=z;S.zoom=1;flushZoom()}
+ else S.zoom=Math.min(5,Math.max(1,z));
+ syncZoomUI()}
+function zoomTo(t,ms=450){cancelAnimationFrame(zr);const a=curZoom(),t0=performance.now();
+ (function step(n){const k=Math.min(1,(n-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  setZoom(a*Math.pow(t/a,e));if(k<1)zr=requestAnimationFrame(step)})(t0)}
+function buildZoomUI(){const c=S.hzCaps,lo=c?c.min:1,hi=c?c.max:5,b=$('zbar');b.innerHTML='';
+ [0.5,1,2,3,5,10].filter(p=>p>=lo-.05&&p<=hi+.05).forEach(p=>{const e=document.createElement('button');e.dataset.z=p;e.textContent=p;
+  e.onclick=()=>zoomTo(Math.min(hi,Math.max(lo,p)));b.appendChild(e)});syncZoomUI()}
+function syncZoomUI(){const z=curZoom(),k=[...$('zbar').children];let best=null,bd=9;
+ k.forEach(e=>{const d=Math.abs(Math.log(z/+e.dataset.z));if(d<bd){bd=d;best=e}});
+ k.forEach(e=>{const on=e===best;e.classList.toggle('on',on);e.textContent=on?(z<10?z.toFixed(1):Math.round(z)).toString().replace('.0','')+'×':e.dataset.z})}
 /* pinch zoom + tap focus */
 const ptr=new Map();let d0=0,z0=1,moved=false,zt;
-addEventListener('pointerdown',e=>{if(e.target.closest('.dock,.top,.ev,.gal'))return;ptr.set(e.pointerId,e);moved=false;
- if(ptr.size===2){const [a,b]=[...ptr.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=S.zoom}});
+addEventListener('pointerdown',e=>{if(e.target.closest('.dock,.top,.ev,.gal,.zbar'))return;ptr.set(e.pointerId,e);moved=false;
+ if(ptr.size===2){const [a,b]=[...ptr.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=S.hzCaps?S.hz:S.zoom}});
 addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,e);moved=true;
  if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
-  S.zoom=Math.min(5,Math.max(1,z0*d/d0));$('zt').textContent=S.zoom.toFixed(1)+'×';$('zt').style.opacity=1;clearTimeout(zt);zt=setTimeout(()=>$('zt').style.opacity=0,1200)}});
+  cancelAnimationFrame(zr);setZoom(z0*d/d0);$('zt').textContent=(S.hzCaps?S.hz:S.zoom).toFixed(1)+'×';$('zt').style.opacity=1;clearTimeout(zt);zt=setTimeout(()=>$('zt').style.opacity=0,1200)}});
 addEventListener('pointerup',e=>{if(ptr.has(e.pointerId)&&ptr.size===1&&!moved){const r=$('ring');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}ptr.delete(e.pointerId)});
 addEventListener('pointercancel',e=>ptr.delete(e.pointerId));
 
 /* capture */
 function snapPhoto(){
  const vw=v.videoWidth;if(!vw)return;
- const p=PORTRAIT(),W=p?1080:1920,H=p?1920:1080;
+ const p=PORTRAIT(),Lg=Math.min(Math.max(v.videoWidth,v.videoHeight),3840),Sh=Math.round(Lg*9/16),W=p?Sh:Lg,H=p?Lg:Sh;
  const c=document.createElement('canvas');c.width=W;c.height=H;paint(c.getContext('2d'),W,H);
  $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');
- c.toBlob(b=>addShot(b,'photo','jpg'),'image/jpeg',.93);
+ c.toBlob(b=>addShot(b,'photo','jpg'),'image/jpeg',.95);
 }
-function mime(){return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))}
+function mime(){return ['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))}
 async function startRec(){
- const m=mime();if(!m){toast('এই ডিভাইসে ভিডিও রেকর্ড সম্ভব নয়');return}
+ const m=mime();if(!m){toast('Video recording is not supported on this device');return}
  const a=await ensureAudio();
- const cs=cv.captureStream(30);if(a)a.getAudioTracks().forEach(t=>cs.addTrack(t));
- chunks=[];rec=new MediaRecorder(cs,{mimeType:m,videoBitsPerSecond:8e6,audioBitsPerSecond:128e3});
+ const q=QUAL[S.qi],raw=S.fi===0&&!S.vig&&!S.enh&&S.ev===0&&S.zoom===1;
+ let cs;if(raw)cs=new MediaStream(stream.getVideoTracks());else{sizeCanvas(true);cs=cv.captureStream(q[2])}
+ if(a)a.getAudioTracks().forEach(t=>cs.addTrack(t));
+ chunks=[];rec=new MediaRecorder(cs,{mimeType:m,videoBitsPerSecond:q[3],audioBitsPerSecond:192e3});
  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- rec.onstop=()=>{const type=m.split(';')[0];addShot(new Blob(chunks,{type}),'video',type.includes('mp4')?'mp4':'webm')};
- rec.start(500);S.rec=true;document.body.classList.add('rec');t0=Date.now();
+ rec.onstop=()=>{const type=m.split(';')[0];addShot(new Blob(chunks,{type}),'video',type.includes('mp4')?'mp4':'webm');sizeCanvas()};
+ rec.start(500);toast(raw?'Pure '+Math.max(S.actual.width,S.actual.height)+'p source @ '+Math.round(S.actual.frameRate||0)+'fps':'Filtered '+q[0]+(q[1]>=2160?' (needs a high-end phone)':''));S.rec=true;document.body.classList.add('rec');t0=Date.now();
  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);
 }
 function stopRec(){rec&&rec.state!=='inactive'&&rec.stop();S.rec=false;document.body.classList.remove('rec');clearInterval(tick);$('clock').textContent='00:00'}
@@ -241,24 +280,24 @@ async function saveToDevice(s,quiet){
    const r=await P.Filesystem.writeFile({path:s.name,data:await b64(s.blob),directory:'CACHE'});
    if(P.Media){await (s.type==='video'?P.Media.saveVideo({path:r.uri}):P.Media.savePhoto({path:r.uri}))}
    else await P.Filesystem.copy({from:s.name,directory:'CACHE',to:'Lumiere/'+s.name,toDirectory:'DOCUMENTS'});
-   toast('ফোনে সেভ হয়েছে');return;
-  }catch(e){toast('সেভ হয়নি: '+(e.message||e));return}
+   toast('Saved to your gallery');return;
+  }catch(e){toast('Save failed: '+(e.message||e));return}
  }
  const a=document.createElement('a');a.href=s.url;a.download=s.name;document.body.appendChild(a);a.click();a.remove();
- if(!quiet)toast('ডাউনলোড শুরু হয়েছে');
+ if(!quiet)toast('Download started');
 }
 function addShot(blob,type,ext){
  const s={blob,type,url:URL.createObjectURL(blob),name:(type==='photo'?'IMG_':'VID_')+Date.now()+'.'+ext};
  shots.unshift(s);thumb();
  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())saveToDevice(s,true);
- else toast(type==='photo'?'ছবি তোলা হয়েছে':'ভিডিও রেকর্ড হয়েছে');
+ else toast(type==='photo'?'Photo captured':'Video saved');
 }
-function thumb(){const s=shots[0];$('bGal').innerHTML=s?(s.type==='photo'?'<img alt="" src="'+s.url+'">':'<video muted playsinline src="'+s.url+'#t=0.1"></video>'):'খালি'}
+function thumb(){const s=shots[0];$('bGal').innerHTML=s?(s.type==='photo'?'<img alt="" src="'+s.url+'">':'<video muted playsinline src="'+s.url+'#t=0.1"></video>'):'Empty'}
 function renderGal(){
- const l=$('list');l.innerHTML='';$('gTitle').textContent='গ্যালারি ('+shots.length+')';
- if(!shots.length){l.innerHTML='<div class="empty">এখনো কিছু তোলা হয়নি।</div>';return}
+ const l=$('list');l.innerHTML='';$('gTitle').textContent='Gallery ('+shots.length+')';
+ if(!shots.length){l.innerHTML='<div class="empty">Nothing captured yet.</div>';return}
  shots.forEach((s,i)=>{const t=document.createElement('div');t.className='tile';
-  t.innerHTML=(s.type==='photo'?'<img alt="" src="'+s.url+'">':'<video controls playsinline src="'+s.url+'"></video>')+'<div><button data-s="'+i+'">সেভ</button><button data-d="'+i+'">মুছুন</button></div>';l.appendChild(t)});
+  t.innerHTML=(s.type==='photo'?'<img alt="" src="'+s.url+'">':'<video controls playsinline src="'+s.url+'"></video>')+'<div><button data-s="'+i+'">Save</button><button data-d="'+i+'">Delete</button></div>';l.appendChild(t)});
 }
 $('list').onclick=e=>{const d=e.target.dataset;
  if(d.s!==undefined)saveToDevice(shots[+d.s]);
