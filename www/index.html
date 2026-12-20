@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lumière Camera</title>
+<title>Lumière Camera — Vivid</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,9 +173,10 @@ body.lite .splash svg{filter:none}
  <div class="grp"><label>Resolution</label><div class="seg" id="sRes"></div></div>
  <div class="grp"><label>Frame rate</label><div class="seg" id="sFps"></div></div>
  <div class="grp"><label>Bitrate</label><div class="seg" id="sBr"></div></div>
+  <div style="font-size:12px;color:#ffffffa6;line-height:1.6;margin:-4px 0 14px">Vivid is selected by default. 4K/60fps options depend on camera support and device performance.</div>
  <button class="sw" id="bCine"><div><span>Cinematic</span><small>24 fps · film curve · grain · glow</small></div><i></i></button>
  <button class="sw on" id="bBars"><div><span>Letterbox bars</span><small>Black bars while Cinematic is on</small></div><i></i></button>
- <button class="sw" id="bEnh"><div><span>Enhance</span><small>Sharper detail, richer colour (filtered path)</small></div><i></i></button>
+ <button class="sw" id="bEnh"><div><span>Enhance</span><small>Extra detail and colour; may use more GPU</small></div><i></i></button>
  <button class="sw" id="bVig"><div><span>Vignette</span><small>Soft dark edges</small></div><i></i></button>
 </div>
 <section class="gal" id="gal">
@@ -190,6 +191,9 @@ const v=$('v'),cv=$('cv');
 const P=o=>Object.assign({sat:1,con:1,gray:0,sep:0,lift:0,sh:[0,0,0],hi:[0,0,0]},o);
 const LOOKS=[
 ['Original',P({})],
+['Soft Vivid',P({con:1.06,sat:1.18,hi:[.025,.015,0],sh:[.005,.008,.012]})],
+['Vivid',P({con:1.12,sat:1.30,hi:[.035,.018,0],sh:[.005,.012,.02]})],
+['Vivid Pro',P({con:1.16,sat:1.38,hi:[.04,.02,-.005],sh:[.008,.015,.025]})],
 ['Lumière',P({con:1.08,sat:1.12,hi:[.03,.015,0]})],
 ['Golden Hour',P({sat:1.3,con:1.06,sep:.18,hi:[.09,.04,-.03],sh:[.03,.01,-.02]})],
 ['Teal & Orange',P({con:1.14,sat:1.18,sh:[-.04,.03,.05],hi:[.07,.025,-.04]})],
@@ -202,7 +206,7 @@ const LOOKS=[
 const TIMERS=[0,3,10];
 const LOW=(navigator.deviceMemory||4)<=4;
 document.body.classList.toggle('lite',LOW);
-const S={ri:1,fps:30,bt:1,cine:false,bars:true,tune:true,picked:false,allowed:null,fpsMax:60,enh:false,hzCaps:null,hz:1,actual:{width:0,height:0,frameRate:0},facing:'environment',fi:0,zoom:1,ev:0,mode:'photo',vig:false,ti:0,rec:false,busy:false};
+const S={ri:1,fps:30,bt:1,cine:false,bars:true,tune:true,picked:false,allowed:null,fpsMax:60,enh:false,hzCaps:null,hz:1,actual:{width:0,height:0,frameRate:0},facing:'environment',fi:2,zoom:1,ev:0,mode:'photo',vig:false,ti:0,rec:false,busy:false};
 let stream=null,audio=null,rec=null,chunks=[],shots=[],tick=null,t0=0;
 const PORTRAIT=()=>innerHeight>=innerWidth;
 let CW=720,CH=1280;
@@ -211,7 +215,7 @@ function Q(){const h=RES[S.ri][1],base=h>=2160?40e6:h>=1080?16e6:8e6;return[RES[
 function sizeCanvas(big){const p=PORTRAIT(),w=big?Q()[1]:720,L=Math.round(w*16/9);CW=p?w:L;CH=p?L:w;cv.width=CW;cv.height=CH}
 sizeCanvas();addEventListener('resize',()=>{if(!S.rec)sizeCanvas()});
 
-LOOKS.forEach((l,i)=>{const b=document.createElement('button');b.className='look glass'+(i?'':' on');b.textContent=l[0];
+LOOKS.forEach((l,i)=>{const b=document.createElement('button');b.className='look glass'+(i===S.fi?' on':'');b.textContent=l[0];
  b.onclick=()=>{S.fi=i;[...$('looks').children].forEach((c,j)=>c.classList.toggle('on',j===i));b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
  $('looks').appendChild(b)});
 
@@ -241,8 +245,11 @@ function makeGL(canvas,keep){
   gl.uniform1f(U('gray'),L.gray);gl.uniform1f(U('sep'),L.sep);gl.uniform1f(U('lift'),L.lift);
   gl.uniform1f(U('vig'),Math.max(S.vig?.55:0,S.cine?.45:0));
   gl.uniform3fv(U('sh'),S.cine?L.sh.map((x,i)=>x+[-.015,.01,.03][i]):L.sh);gl.uniform3fv(U('hi'),S.cine?L.hi.map((x,i)=>x+[.04,.018,-.02][i]):L.hi);
-  gl.uniform1f(U('sharp'),S.enh?.45:0);gl.uniform2f(U('px'),1/vw,1/vh);
-  gl.uniform1f(U('film'),S.cine?.7:0);gl.uniform1f(U('glow'),S.cine?.9:0);gl.uniform1f(U('grain'),S.cine&&!ph?.05:0);
+  const presetSharp=(S.fi>=1&&S.fi<=3)?(LOW?0:.12):0;
+  gl.uniform1f(U('sharp'),LOW?0:(S.enh?.35:presetSharp));gl.uniform2f(U('px'),1/vw,1/vh);
+  gl.uniform1f(U('film'),S.cine?(LOW?.35:.7):0);
+  gl.uniform1f(U('glow'),S.cine&&!LOW?.65:0);
+  gl.uniform1f(U('grain'),S.cine&&!ph&&!LOW?.025:0);
   gl.uniform1f(U('time'),(performance.now()%1000)*.37);gl.uniform1f(U('bar'),S.cine&&S.bars&&!ph?(h>w?.085:.12):0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
 }
@@ -250,16 +257,20 @@ const GLm=makeGL(cv);let PG=null;
 function syncQ(){$('bSet').textContent=Q()[0]+(S.cine?' · Cine':'');renderSheet()}
 function seg(id,items,cur,fn){const e=$(id);e.innerHTML='';items.forEach(it=>{const b=document.createElement('button');b.textContent=it[0];b.className=it[1]===cur?'on':'';b.disabled=!!it[2];b.onclick=()=>fn(it[1]);e.appendChild(b)})}
 function renderSheet(){
- seg('sRes',RES.map((x,i)=>[x[0],i,!!(S.allowed&&!S.allowed.includes(i))]),S.ri,i=>{if(S.rec)return;S.tune=false;S.ri=i;syncQ();start()});
- seg('sFps',FPSL.map(f=>[String(f),f,f===60&&S.fpsMax<59]),S.fps,f=>{if(S.rec)return;S.tune=false;S.fps=f;if(S.cine&&f!==24){S.cine=false;$('bCine').classList.remove('on')}syncQ();start()});
+ seg('sRes',RES.map((x,i)=>[x[0],i,!!((S.allowed&&!S.allowed.includes(i))||(LOW&&i===2))]),S.ri,i=>{if(S.rec)return;S.tune=false;S.ri=i;syncQ();start()});
+ seg('sFps',FPSL.map(f=>[String(f),f,f===60&&(S.fpsMax<59||LOW)]),S.fps,f=>{if(S.rec)return;S.tune=false;S.fps=f;if(S.cine&&f!==24){S.cine=false;$('bCine').classList.remove('on')}syncQ();start()});
  seg('sBr',TIERS.map((t,i)=>[t[0],i]),S.bt,i=>{S.bt=i;syncQ()})}
 function measureFps(ms=1300){return new Promise(res=>{if(!v.requestVideoFrameCallback)return res(null);let n=0,t0=0;
  const f=now=>{if(!t0)t0=now;else n++;if(now-t0>=ms)res(n*1000/(now-t0));else v.requestVideoFrameCallback(f)};
  v.requestVideoFrameCallback(f);setTimeout(()=>res(null),ms+2500)})}
 const processing=()=>S.fi!==0||S.vig||S.enh||S.ev!==0||S.zoom!==1||S.cine;
 let lastPr=null;
-function frame(){const pr=processing();if(pr!==lastPr){lastPr=pr;cv.style.display=pr?'block':'none'}
- if(pr&&v.readyState>=2)GLm&&GLm.draw(CW,CH);nextFrame()}
+let lastFrameAt=0;
+function frame(now){const pr=processing();if(pr!==lastPr){lastPr=pr;cv.style.display=pr?'block':'none'}
+ const stamp=typeof now==='number'?now:performance.now();
+ // On modest phones, cap filtered preview work to about 24fps.
+ if(pr&&v.readyState>=2&&(!LOW||stamp-lastFrameAt>=41)){lastFrameAt=stamp;GLm&&GLm.draw(CW,CH)}
+ nextFrame()}
 const nextFrame=()=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame);
 nextFrame();
 
